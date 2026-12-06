@@ -8,7 +8,7 @@ window.PROJECTS = [
     descripcion: "Tu escucha en Spotify, medida y bajo control: registra qué escuchas y qué saltas, y compite con tus amigos.",
     estado: "publicada",
     caracteristicas: "Salto de duplicadas; Silencia anuncios; Temporizador de sueño; Estadísticas de escucha; Liga semanal; Se actualiza sola",
-    enlace: "https://github.com/icsdesigns/SKIPPIFY/releases/latest",
+    enlace: "https://github.com/icscodesigns/SKIPPIFY/releases/latest",
     textoBoton: "Descargar APK",
   },
   {
@@ -32,7 +32,7 @@ window.PROJECTS = [
     descripcion: "Tricount sin abrir Tricount: gestiona tus gastos compartidos y convierte tus Bizum en movimientos con un toque.",
     estado: "publicada",
     caracteristicas: "Grupos y balances; Crear y editar gastos; Detecta Bizum; Bandeja de revisión; Grupos de ahorro; Widgets",
-    enlace: "https://github.com/icsdesigns/SMARTCOUNT/releases/latest",
+    enlace: "https://github.com/icscodesigns/SMARTCOUNT/releases/latest",
     textoBoton: "Descargar APK",
   },
   {
@@ -44,7 +44,7 @@ window.PROJECTS = [
     descripcion: "Los autobuses urbanos de Salamanca en tiempo real: cuándo llega el próximo, por dónde va y si es puntual.",
     estado: "publicada",
     caracteristicas: "Llegadas en vivo; Sigue tu autobús; Puntualidad real; Avisos de llegada; Rutas a pie; Widget",
-    enlace: "https://github.com/icsdesigns/BUS-SALAMANCA/releases/latest",
+    enlace: "https://github.com/icscodesigns/SALBUS/releases/latest",
     textoBoton: "Descargar APK",
   },
 ];
