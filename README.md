@@ -1,5 +1,5 @@
-# icsdesigns
+# icscodesigns
 
-Portfolio de aplicaciones de icsdesigns: proyectos Android y web, con su infografía y enlace de descarga o acceso.
+Portfolio de aplicaciones de icscodesigns: proyectos Android y web, con su infografía y enlace de descarga o acceso.
 
-https://icsdesigns.github.io/icsdesigns/
+https://icscodesigns.github.io/ICSCODESGINS/
