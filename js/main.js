@@ -44,25 +44,50 @@
     for (var i = 0; i < KEYWORDS.length; i++) if (KEYWORDS[i][0].test(text)) return KEYWORDS[i][1];
     return 'bolt';
   }
+  var SITE = window.SITE || {};
+  function inkFor(hex) {
+    var h = String(hex || '').replace('#', '');
+    if (h.length === 3) h = h.replace(/./g, '$&$&');
+    if (!/^[0-9a-f]{6}$/i.test(h)) return '';
+    var c = [0, 2, 4].map(function (k) {
+      var v = parseInt(h.substr(k, 2), 16) / 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    var L = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    return L > 0.18 ? 'color-mix(in srgb, #' + h + ' 14%, #000)' : '#ffffff';
+  }
   function card(p, i) {
     var colors = PALETTE[i % PALETTE.length];
+    var accent = /^#[0-9a-f]{3,6}$/i.test(p.color || '') ? p.color : colors[0];
+    var ink = inkFor(accent) || colors[1];
     var feats = String(p.caracteristicas || '').split(';').map(function (t) { return t.trim(); }).filter(Boolean).map(function (t) {
       return '<li>' + icon(featIcon(t), 20) + '<span>' + esc(t) + '</span></li>';
     }).join('');
     var dev = p.estado === 'desarrollo';
-    var ico = /apk|descarg/i.test(p.textoBoton || '') ? 'download' : 'arrow';
     var label = esc(p.textoBoton || 'Abrir');
-    var btn = !p.enlace ? ''
-      : p.bloqueado
-        ? '<span class="btn is-locked" role="link" aria-disabled="true">' + icon('lock', 20) + label + '</span>'
-        : '<a class="btn" href="' + esc(p.enlace) + '" rel="noopener">' + icon(ico, 20) + label + '</a>';
-    var status = dev ? 'En desarrollo' : 'Publicada';
+    var btn = '';
+    if (p.boton === 'proximamente') {
+      btn = '<span class="btn is-soon" aria-disabled="true">' + icon('clock', 20) + esc(SITE.textoProximamente || 'Próximamente') + '</span>';
+    } else if (p.boton === 'bloqueado' && (p.enlace || p.textoBoton)) {
+      btn = '<span class="btn is-locked" aria-disabled="true">' + icon('lock', 20) + esc(SITE.textoBloqueado || p.textoBoton || 'No disponible') + '</span>';
+    } else if (p.enlace) {
+      var ico = /apk|descarg/i.test(p.textoBoton || '') ? 'download' : 'arrow';
+      btn = '<a class="btn" href="' + esc(p.enlace) + '" rel="noopener">' + icon(ico, 20) + label + '</a>';
+    }
+    var chips = [p.plataforma, p.version ? 'v' + String(p.version).replace(/^v/i, '') : ''].filter(Boolean)
+      .map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('');
     return '' +
-      '<article class="card" id="' + esc(p.id) + '" style="--accent:' + (p.color || colors[0]) + ';--on-accent:' + (p.colorTexto || colors[1]) + ';--i:' + i + '">' +
+      '<article class="card' + (p.destacada ? ' is-featured' : '') + '" id="' + esc(p.id) + '" style="--accent:' + accent + ';--on-accent:' + ink + ';--i:' + i + '">' +
         '<div class="face">' +
-          '<img class="app-icon" src="' + esc(p.icono || 'assets/logo.png') + '" alt="" width="72" height="72" decoding="async"' + (i > 1 ? ' loading="lazy"' : '') + '>' +
-          '<span class="tag' + (dev ? ' is-dev' : '') + '">' + status + '</span>' +
+          '<div class="face-top">' +
+            '<img class="app-icon" src="' + esc(p.icono || 'assets/logo.png') + '" alt="" width="72" height="72" decoding="async"' + (i > 1 ? ' loading="lazy"' : '') + '>' +
+            '<div class="tags">' +
+              (p.etiqueta ? '<span class="tag is-extra">' + esc(p.etiqueta) + '</span>' : '') +
+              '<span class="tag' + (dev ? ' is-dev' : '') + '">' + (dev ? 'En desarrollo' : 'Publicada') + '</span>' +
+            '</div>' +
+          '</div>' +
           '<h2>' + esc(p.titulo) + '</h2>' +
+          (chips ? '<p class="meta">' + chips + '</p>' : '') +
           '<p>' + esc(p.descripcion) + '</p>' +
         '</div>' +
         '<ul class="feats" aria-label="Funciones principales">' + feats + '</ul>' + btn +
@@ -71,6 +96,10 @@
 
   var visibles = P.filter(function (p) { return p.estado !== 'oculta'; });
   document.getElementById('proyectos').innerHTML = visibles.map(card).join('');
+  if (SITE.titulo) document.querySelector('h1').textContent = SITE.titulo;
+  var sub = document.getElementById('subtitulo');
+  if (SITE.subtitulo) { sub.textContent = SITE.subtitulo; sub.hidden = false; }
+  if (SITE.pie) document.getElementById('pie').textContent = SITE.pie;
   document.getElementById('year').textContent = new Date().getFullYear();
 
   // Las animaciones de entrada empiezan una sola vez, con la tipografía ya cargada.
