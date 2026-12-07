@@ -1,5 +1,5 @@
 window.SITE = {
-  "titulo": "Apps hechas a mano.",
+  "titulo": "Apps a medida",
   "subtitulo": "",
   "pie": "icscodesigns",
   "textoProximamente": "Próximamente",
