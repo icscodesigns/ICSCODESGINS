@@ -94,7 +94,9 @@
       '</article>';
   }
 
-  var visibles = P.filter(function (p) { return p.estado !== 'oculta'; });
+  // Las apps publicadas van siempre primero; dentro de cada grupo se respeta el orden de la hoja.
+  var visibles = P.filter(function (p) { return p.estado !== 'oculta'; })
+    .sort(function (a, b) { return (a.estado === 'desarrollo') - (b.estado === 'desarrollo'); });
   document.getElementById('proyectos').innerHTML = visibles.map(card).join('');
   if (SITE.titulo) document.querySelector('h1').textContent = SITE.titulo;
   var sub = document.getElementById('subtitulo');

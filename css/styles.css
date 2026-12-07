@@ -33,6 +33,9 @@ h1 { margin: 0; font: 800 clamp(2.6rem, 8vw, 6rem)/.95 var(--font-d); letter-spa
 .feats { list-style: none; margin: 0; padding: 22px clamp(20px, 3vw, 30px) 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; flex: 1; align-content: start; }
 .feats li { display: flex; align-items: center; gap: 10px; font-size: .92rem; font-weight: 500; line-height: 1.25; }
 .feats .ico { width: 36px; height: 36px; padding: 8px; border-radius: 11px; background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--ink); }
+/* Un único texto (sin ";" en la hoja) se muestra como párrafo a todo el ancho */
+.feats li:only-child { grid-column: 1 / -1; font-weight: 400; line-height: 1.55; }
+.feats li:only-child .ico { display: none; }
 .btn { margin: 18px clamp(20px, 3vw, 30px) clamp(20px, 3vw, 30px); display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 20px; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 1.02rem; text-decoration: none; }
 
 footer { max-width: 1200px; margin: 0 auto; padding: 40px max(16px, 4vw) 48px; color: var(--mute); font-size: .9rem; }
