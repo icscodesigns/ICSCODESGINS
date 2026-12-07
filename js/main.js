@@ -72,7 +72,8 @@
       btn = '<span class="btn is-locked" aria-disabled="true">' + icon('lock', 20) + esc(SITE.textoBloqueado || p.textoBoton || 'No disponible') + '</span>';
     } else if (p.enlace) {
       var ico = /apk|descarg/i.test(p.textoBoton || '') ? 'download' : 'arrow';
-      btn = '<a class="btn" href="' + esc(p.enlace) + '" rel="noopener">' + icon(ico, 20) + label + '</a>';
+      var guide = p.origen === 'github' ? ' data-guide="' + esc(p.id) + '"' : '';
+      btn = '<a class="btn" href="' + esc(p.enlace) + '" rel="noopener"' + guide + '>' + icon(ico, 20) + label + '</a>';
     }
     var chips = [p.plataforma, p.version ? 'v' + String(p.version).replace(/^v/i, '') : ''].filter(Boolean)
       .map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('');
@@ -98,6 +99,15 @@
   var visibles = P.filter(function (p) { return p.estado !== 'oculta'; })
     .sort(function (a, b) { return (a.estado === 'desarrollo') - (b.estado === 'desarrollo'); });
   document.getElementById('proyectos').innerHTML = visibles.map(card).join('');
+  // Las descargas desde GitHub abren antes la guía de instalación.
+  document.getElementById('proyectos').addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-guide]');
+    if (!a || !window.openGuide || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var app = P.filter(function (p) { return p.id === a.dataset.guide; })[0];
+    if (!app) return;
+    e.preventDefault();
+    window.openGuide(app, a.closest('.card'));
+  });
   if (SITE.titulo) document.querySelector('h1').textContent = SITE.titulo;
   var sub = document.getElementById('subtitulo');
   if (SITE.subtitulo) { sub.textContent = SITE.subtitulo; sub.hidden = false; }
